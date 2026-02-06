@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXELIP — The Lipstick Specialist</title>
+<style>
+/* ============================================
+   DESIGN SYSTEM & VARIABLES
+   ============================================ */
+:root {
+  /* Brand Colors */
+  --color-primary: #8B2252;
+  --color-primary-light: #A83270;
+  --color-primary-dark: #6B1A3F;
+  --color-accent: #D4956A;
+  --color-accent-light: #E8C4A8;
+
+  /* Neutrals */
+  --color-bg: #FDFBF9;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #FAF5F0;
+  --color-border: #E8E0D8;
+  --color-border-light: #F0EBE5;
+  --color-text: #2D2226;
+  --color-text-secondary: #6B5E64;
+  --color-text-muted: #9B8F94;
+
+  /* Semantic */
+  --color-success: #2D8B55;
+  --color-warning: #D4956A;
+  --color-error: #C0392B;
+  --color-badge: #8B2252;
+
+  /* Shade Families */
+  --shade-red: #C0392B;
+  --shade-nude: #C8A88E;
+  --shade-pink: #E07B9B;
+  --shade-berry: #7B2D5F;
+  --shade-brown: #8B6E5A;
+  --shade-bold: #4A1A2E;
+
+  /* Typography */
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Monaco', monospace;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(45,34,38,0.06);
+  --shadow-md: 0 4px 12px rgba(45,34,38,0.08);
+  --shadow-lg: 0 8px 30px rgba(45,34,38,0.12);
+  --shadow-xl: 0 16px 48px rgba(45,34,38,0.16);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-size: inherit;
+}
+input, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 var(--space-lg); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.visually-hidden { position: absolute; left: -10000px; }
+
+/* ============================================
+   ANNOUNCEMENT BAR
+   ============================================ */
+.announcement-bar {
+  background: var(--color-primary);
+  color: white;
+  text-align: center;
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+.announcement-bar strong { font-weight: 600; }
+
+/* ============================================
+   HEADER / NAVIGATION
+   ============================================ */
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+}
+.logo span { font-weight: 700; }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+}
+.header-search {
+  position: relative;
+  width: 280px;
+}
+.header-search input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  padding-left: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-warm);
+  font-size: 0.875rem;
+  transition: var(--transition-fast);
+  outline: none;
+}
+.header-search input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(139,34,82,0.1);
+  background: white;
+}
+.header-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+}
+.icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: var(--transition-fast);
+  color: var(--color-text);
+}
+.icon-btn:hover { background: var(--color-surface-warm); }
+.icon-btn .badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  background: var(--color-primary);
+  color: white;
+  font-size: 0.625rem;
+  font-weight: 700;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main Nav */
+.main-nav {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.nav-list {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.nav-item { position: relative; }
+.nav-link {
+  display: block;
+  padding: var(--space-md) var(--space-lg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  transition: var(--transition-fast);
+  border-bottom: 2px solid transparent;
+}
+.nav-link:hover, .nav-link.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+.nav-link--accent {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* ============================================
+   PAGE CONTAINER & ROUTING
+   ============================================ */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ============================================
+   HOMEPAGE - HERO
+   ============================================ */
+.hero {
+  background: linear-gradient(135deg, #FAF5F0 0%, #F5E6D8 50%, #F0D5C4 100%);
+  padding: var(--space-4xl) 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(139,34,82,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+.hero-text { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-block;
+  background: rgba(139,34,82,0.1);
+  color: var(--color-primary);
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-lg);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: var(--space-lg);
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--color-primary);
+}
+.hero p {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  margin-bottom: var(--space-xl);
+  max-width: 480px;
+}
+.hero-cta-group {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 14px 28px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  transition: var(--transition-base);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.btn-outline {
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary);
+  background: transparent;
+}
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: white;
+}
+.btn-sm { padding: 10px 20px; font-size: 0.8125rem; }
+.btn-ghost {
+  color: var(--color-primary);
+  padding: 10px 16px;
+}
+.btn-ghost:hover { background: rgba(139,34,82,0.06); }
+
+/* Hero Visual */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+.hero-lipstick-display {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  transform: rotate(-3deg);
+}
+.hero-swatch {
+  width: 100px;
+  height: 140px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-base);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.hero-swatch:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: var(--shadow-xl);
+}
+.hero-swatch:nth-child(2) { transform: translateY(-20px); }
+.hero-swatch:nth-child(5) { transform: translateY(-20px); }
+.hero-swatch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 40%);
+}
+
+/* ============================================
+   HOMEPAGE - SHADE DISCOVERY BAR
+   ============================================ */
+.shade-discovery {
+  padding: var(--space-3xl) 0;
+  text-align: center;
+}
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin-bottom: var(--space-sm);
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: var(--space-lg);
+}
+.section-subtitle {
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  margin: 0 auto var(--space-2xl);
+}
+.shade-family-grid {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+.shade-family-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  padding: var(--space-md);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-base);
+  min-width: 100px;
+}
+.shade-family-card:hover {
+  background: var(--color-surface-warm);
+  transform: translateY(-4px);
+}
+.shade-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  border: 3px solid white;
+  transition: var(--transition-base);
+}
+.shade-family-card:hover .shade-circle {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-md);
+}
+.shade-family-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.shade-family-count {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   HOMEPAGE - PRODUCT GRID
+   ============================================ */
+.featured-section {
+  padding: var(--space-3xl) 0;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--space-xl);
+}
+.section-header-left {}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Product Card */
+.product-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+  transition: var(--transition-base);
+  cursor: pointer;
+  position: relative;
+}
+.product-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+  border-color: transparent;
+}
+.product-card-image {
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, #FAF5F0, #F5E6D8);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-card-image .swatch-preview {
+  width: 80px;
+  height: 120px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.product-badges {
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.product-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-bestseller { background: var(--color-primary); color: white; }
+.badge-new { background: var(--color-accent); color: white; }
+.badge-trending { background: #2D2226; color: white; }
+.badge-vegan { background: var(--color-success); color: white; }
+.product-card-actions {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: var(--transition-base);
+}
+.product-card:hover .product-card-actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+.card-action-btn {
+  width: 36px;
+  height: 36px;
+  background: white;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-fast);
+  font-size: 1rem;
+}
+.card-action-btn:hover {
+  background: var(--color-primary);
+  color: white;
+}
+.product-card-body {
+  padding: var(--space-md);
+}
+.product-brand {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+.product-name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-bottom: var(--space-xs);
+  line-height: 1.4;
+}
+.product-shade-name {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-sm);
+}
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+.product-price {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 0.8125rem;
+}
+.stars { color: var(--color-accent); }
+.rating-count { color: var(--color-text-muted); font-size: 0.75rem; }
+.product-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--space-sm);
+}
+.mini-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border-light);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.mini-swatch:hover, .mini-swatch.active {
+  border-color: var(--color-text);
+  transform: scale(1.15);
+}
+.mini-swatch-more {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-surface-warm);
+  font-size: 0.5625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+/* Compare checkbox */
+.compare-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border-light);
+}
+.compare-toggle input[type="checkbox"] {
+  accent-color: var(--color-primary);
+}
+
+/* Skin tone toggle on card */
+.skin-tone-bar {
+  display: flex;
+  gap: 4px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface-warm);
+  border-top: 1px solid var(--color-border-light);
+}
+.skin-tone-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.skin-tone-dot:hover, .skin-tone-dot.active {
+  border-color: var(--color-text);
+  transform: scale(1.15);
+}
+.skin-tone-label {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  margin-left: auto;
+  align-self: center;
+}
+
+/* ============================================
+   HOMEPAGE - OCCASION CARDS
+   ============================================ */
+.occasion-section {
+  padding: var(--space-3xl) 0;
+  background: var(--color-surface-warm);
+}
+.occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+.occasion-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-base);
+  border: 1px solid var(--color-border-light);
+}
+.occasion-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  border-color: var(--color-primary);
+}
+.occasion-icon {
+  font-size: 2rem;
+  margin-bottom: var(--space-md);
+}
+.occasion-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+.occasion-card p {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+/* ============================================
+   HOMEPAGE - SHADE MATCH GUARANTEE
+   ============================================ */
+.guarantee-section {
+  padding: var(--space-4xl) 0;
+}
+.guarantee-card {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3xl);
+  color: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+  align-items: center;
+}
+.guarantee-card h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: var(--space-md);
+}
+.guarantee-card p {
+  opacity: 0.9;
+  line-height: 1.7;
+  margin-bottom: var(--space-lg);
+}
+.guarantee-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.guarantee-step {
+  display: flex;
+  gap: var(--space-md);
+  align-items: flex-start;
+}
+.step-number {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+.step-text h4 {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.step-text p {
+  font-size: 0.875rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+/* ============================================
+   PRODUCT DETAIL PAGE (PDP)
+   ============================================ */
+.pdp-section {
+  padding: var(--space-3xl) 0;
+}
+.pdp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3xl);
+}
+
+/* PDP Image Gallery */
+.pdp-gallery {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+.pdp-main-image {
+  aspect-ratio: 3/4;
+  background: linear-gradient(135deg, #FAF5F0, #F5E6D8);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+.pdp-main-swatch {
+  width: 140px;
+  height: 200px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  transition: background var(--transition-base);
+}
+.pdp-skin-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+.pdp-skin-toggle-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pdp-skin-dots {
+  display: flex;
+  gap: 8px;
+}
+.pdp-skin-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  position: relative;
+}
+.pdp-skin-dot:hover {
+  transform: scale(1.1);
+}
+.pdp-skin-dot.active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-primary);
+}
+.pdp-skin-dot-label {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.625rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  display: none;
+}
+.pdp-skin-dot:hover .pdp-skin-dot-label,
+.pdp-skin-dot.active .pdp-skin-dot-label {
+  display: block;
+}
+
+/* PDP Info */
+.pdp-info {}
+.pdp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+.pdp-breadcrumb a:hover { color: var(--color-primary); }
+.pdp-breadcrumb .sep { font-size: 0.625rem; }
+.pdp-brand {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+.pdp-name {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 400;
+  margin-bottom: var(--space-sm);
+}
+.pdp-rating-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+.pdp-rating {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.pdp-review-link {
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.pdp-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: var(--space-lg);
+}
+.pdp-shade-section {
+  margin-bottom: var(--space-xl);
+}
+.pdp-shade-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: var(--space-sm);
+}
+.pdp-shade-label span {
+  color: var(--color-text-secondary);
+  font-weight: 400;
+}
+.pdp-shade-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pdp-shade-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.pdp-shade-dot:hover {
+  transform: scale(1.1);
+  border-color: var(--color-border);
+}
+.pdp-shade-dot.active {
+  border-color: var(--color-text);
+  box-shadow: 0 0 0 2px white, 0 0 0 4px var(--color-text);
+}
+.pdp-finish-tags {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+.finish-tag {
+  padding: 6px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+.finish-tag.active {
+  border-color: var(--color-primary);
+  background: rgba(139,34,82,0.06);
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* PDP Add to Cart */
+.pdp-add-row {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.pdp-add-btn {
+  flex: 1;
+  padding: 16px 32px;
+  background: var(--color-primary);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: var(--radius-full);
+  transition: var(--transition-base);
+}
+.pdp-add-btn:hover {
+  background: var(--color-primary-dark);
+  box-shadow: var(--shadow-md);
+}
+.pdp-wishlist-btn {
+  width: 52px;
+  height: 52px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  transition: var(--transition-fast);
+}
+.pdp-wishlist-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* PDP Details Accordion */
+.pdp-details {
+  border-top: 1px solid var(--color-border);
+}
+.pdp-detail-item {
+  border-bottom: 1px solid var(--color-border);
+}
+.pdp-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md) 0;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.pdp-detail-header:hover { color: var(--color-primary); }
+.pdp-detail-content {
+  padding-bottom: var(--space-md);
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+  display: none;
+}
+.pdp-detail-item.open .pdp-detail-content { display: block; }
+.pdp-detail-item.open .pdp-detail-arrow { transform: rotate(180deg); }
+.pdp-detail-arrow { transition: var(--transition-fast); }
+
+/* Shade Match Guarantee Badge */
+.pdp-guarantee {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(139,34,82,0.04);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(139,34,82,0.12);
+  margin-bottom: var(--space-xl);
+}
+.pdp-guarantee-icon {
+  font-size: 1.5rem;
+}
+.pdp-guarantee-text h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.pdp-guarantee-text p {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+/* ============================================
+   SHADE FINDER PAGE
+   ============================================ */
+.shade-finder-hero {
+  background: linear-gradient(135deg, #FAF5F0, #F0E0D2);
+  padding: var(--space-4xl) 0;
+  text-align: center;
+}
+.shade-finder-hero h1 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  margin-bottom: var(--space-md);
+}
+.shade-finder-hero p {
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  max-width: 560px;
+  margin: 0 auto var(--space-2xl);
+}
+
+.finder-steps {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-lg);
+}
+.finder-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-3xl);
+}
+.finder-progress-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.finder-progress-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  transition: var(--transition-base);
+}
+.finder-progress-dot.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: white;
+}
+.finder-progress-dot.completed {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: white;
+}
+.finder-progress-line {
+  width: 40px;
+  height: 2px;
+  background: var(--color-border);
+}
+.finder-progress-line.active { background: var(--color-primary); }
+
+.finder-step-content {
+  text-align: center;
+  display: none;
+}
+.finder-step-content.active { display: block; }
+.finder-step-content h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: var(--space-sm);
+}
+.finder-step-content p {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xl);
+}
+
+/* Skin Tone Selection */
+.skin-tone-options {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+.skin-tone-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 2px solid transparent;
+  transition: var(--transition-fast);
+}
+.skin-tone-option:hover {
+  background: var(--color-surface-warm);
+}
+.skin-tone-option.selected {
+  border-color: var(--color-primary);
+  background: rgba(139,34,82,0.04);
+}
+.skin-tone-preview {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: var(--shadow-sm);
+}
+.skin-tone-option span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Undertone Selection */
+.undertone-options {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.undertone-option {
+  padding: var(--space-md) var(--space-xl);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-align: center;
+  min-width: 120px;
+}
+.undertone-option:hover { border-color: var(--color-text-muted); }
+.undertone-option.selected {
+  border-color: var(--color-primary);
+  background: rgba(139,34,82,0.04);
+}
+.undertone-option h4 { font-size: 0.9375rem; margin-bottom: 2px; }
+.undertone-option p { font-size: 0.75rem; color: var(--color-text-muted); }
+
+/* Occasion Selection */
+.occasion-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+.occasion-option {
+  padding: var(--space-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-align: center;
+}
+.occasion-option:hover { border-color: var(--color-text-muted); }
+.occasion-option.selected {
+  border-color: var(--color-primary);
+  background: rgba(139,34,82,0.04);
+}
+.occasion-option .occ-icon { font-size: 1.5rem; margin-bottom: var(--space-xs); }
+.occasion-option span { font-size: 0.8125rem; font-weight: 500; }
+
+/* Finder Results */
+.finder-results {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-lg);
+}
+.finder-results-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+.finder-results-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  margin-bottom: var(--space-sm);
+}
+.finder-results-header p {
+  color: var(--color-text-secondary);
+}
+
+/* ============================================
+   COMPARISON MODAL
+   ============================================ */
+.compare-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-md) var(--space-lg);
+  display: none;
+  z-index: 200;
+  animation: slideUp 0.3s ease;
+}
+.compare-bar.visible { display: block; }
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.compare-bar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.compare-bar-items {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+.compare-bar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface-warm);
+  border-radius: var(--radius-full);
+}
+.compare-bar-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+.compare-bar-name {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.compare-bar-remove {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  margin-left: var(--space-sm);
+}
+.compare-bar-remove:hover { color: var(--color-error); }
+.compare-bar-actions {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+/* Comparison Page */
+.compare-page {
+  padding: var(--space-3xl) 0;
+}
+.compare-page h1 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.compare-table th {
+  text-align: left;
+  padding: var(--space-md);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 2px solid var(--color-border);
+  width: 160px;
+}
+.compare-table td {
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border-light);
+  font-size: 0.9375rem;
+  vertical-align: top;
+}
+.compare-product-header {
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  border-bottom: 2px solid var(--color-border);
+}
+.compare-product-swatch {
+  width: 64px;
+  height: 90px;
+  border-radius: var(--radius-md);
+  margin: 0 auto var(--space-sm);
+  box-shadow: var(--shadow-sm);
+}
+.compare-product-brand {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.compare-product-name {
+  font-weight: 500;
+  font-size: 0.9375rem;
+  margin-top: 2px;
+}
+.compare-winner {
+  background: rgba(139,34,82,0.04);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* ============================================
+   FILTERS SIDEBAR (PLP)
+   ============================================ */
+.plp-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: var(--space-xl);
+  padding: var(--space-xl) 0;
+}
+.plp-filters {
+  position: sticky;
+  top: 120px;
+  align-self: start;
+}
+.filter-group {
+  border-bottom: 1px solid var(--color-border-light);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+.filter-group-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-sm);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+}
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.filter-option input { accent-color: var(--color-primary); }
+.filter-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-color {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.filter-color:hover, .filter-color.active {
+  border-color: var(--color-text);
+  transform: scale(1.1);
+}
+.plp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border-light);
+}
+.plp-count {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.plp-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+}
+.plp-sort select {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: white;
+  outline: none;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.site-footer {
+  background: var(--color-text);
+  color: rgba(255,255,255,0.7);
+  padding: var(--space-3xl) 0 var(--space-xl);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: var(--space-2xl);
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+.footer-brand .logo { color: white; margin-bottom: var(--space-md); }
+.footer-brand p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  max-width: 280px;
+}
+.footer-col h4 {
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-md);
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: var(--space-sm); }
+.footer-col a {
+  font-size: 0.875rem;
+  transition: var(--transition-fast);
+}
+.footer-col a:hover { color: white; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: var(--space-lg);
+  text-align: center;
+  font-size: 0.75rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .hero-cta-group { justify-content: center; }
+  .hero-visual { display: none; }
+  .occasion-grid { grid-template-columns: repeat(2, 1fr); }
+  .guarantee-card { grid-template-columns: 1fr; }
+  .pdp-layout { grid-template-columns: 1fr; }
+  .plp-layout { grid-template-columns: 1fr; }
+  .plp-filters { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .hero h1 { font-size: 2.25rem; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+  .occasion-grid { grid-template-columns: 1fr; }
+  .nav-list { overflow-x: auto; justify-content: flex-start; }
+  .nav-link { padding: var(--space-sm) var(--space-md); font-size: 0.75rem; }
+  .header-search { width: 200px; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     ANNOUNCEMENT BAR
+     ============================================ -->
+<div class="announcement-bar">
+  <strong>Shade Match Guarantee</strong> — Not your shade? Get full credit toward your perfect match. <a href="#" style="color: white; text-decoration: underline; margin-left: 8px;">Learn more</a>
+</div>
+
+<!-- ============================================
+     HEADER
+     ============================================ -->
+<header class="site-header">
+  <div class="header-main">
+    <a href="#" class="logo" onclick="navigateTo('home')">LUXE<span>LIP</span></a>
+    <div class="header-actions">
+      <div class="header-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search shades, brands, looks..." aria-label="Search products">
+      </div>
+      <button class="icon-btn" aria-label="Wishlist" onclick="navigateTo('home')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="icon-btn" aria-label="Shopping bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="badge">2</span>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Main navigation">
+    <ul class="nav-list">
+      <li class="nav-item"><a href="#" class="nav-link active" onclick="navigateTo('home')">Home</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('plp')">All Lips</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('plp')">By Brand</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('plp')">By Shade</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('plp')">By Occasion</a></li>
+      <li class="nav-item"><a href="#" class="nav-link nav-link--accent" onclick="navigateTo('finder')">Shade Finder</a></li>
+      <li class="nav-item"><a href="#" class="nav-link" onclick="navigateTo('plp')">Sale</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ============================================
+     PAGE: HOME
+     ============================================ -->
+<main id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">The Lipstick Specialist</div>
+        <h1>Every shade, on <em>every skin tone,</em> compared across brands</h1>
+        <p>The only store built entirely around finding your perfect lip color. Deeper expertise than any beauty retailer, with shade intelligence that goes beyond guessing.</p>
+        <div class="hero-cta-group">
+          <button class="btn btn-primary" onclick="navigateTo('finder')">Find My Shade</button>
+          <button class="btn btn-outline" onclick="navigateTo('plp')">Shop All Lips</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-lipstick-display">
+          <div class="hero-swatch" style="background: linear-gradient(135deg, #C0392B, #A93226);"></div>
+          <div class="hero-swatch" style="background: linear-gradient(135deg, #E07B9B, #D35F8B);"></div>
+          <div class="hero-swatch" style="background: linear-gradient(135deg, #C8A88E, #B5917A);"></div>
+          <div class="hero-swatch" style="background: linear-gradient(135deg, #8B4066, #7B2D5F);"></div>
+          <div class="hero-swatch" style="background: linear-gradient(135deg, #D4956A, #C07B52);"></div>
+          <div class="hero-swatch" style="background: linear-gradient(135deg, #4A1A2E, #3A1022);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shade Discovery -->
+  <section class="shade-discovery container">
+    <div class="section-label">Browse by Color</div>
+    <h2 class="section-title">Find Your Shade Family</h2>
+    <p class="section-subtitle">Explore curated shade collections, each with swatches on 6 skin tones so you can shop with confidence.</p>
+    <div class="shade-family-grid">
+      <div class="shade-family-card" onclick="navigateTo('plp')">
+        <div class="shade-circle" style="background: linear-gradient(135deg, #C0392B, #E74C3C);"></div>
+        <div class="shade-family-name">Reds</div>
+        <div class="shade-family-count">3 products</div>
+      </div>
+      <div class="shade-family-card" onclick="navigateTo('plp')">
+        <div class="shade-circle" style="background: linear-gradient(135deg, #C8A88E, #D4B8A0);"></div>
+        <div class="shade-family-name">Nudes</div>
+        <div class="shade-family-count">3 products</div>
+      </div>
+      <div class="shade-family-card" onclick="navigateTo('plp')">
+        <div class="shade-circle" style="background: linear-gradient(135deg, #E07B9B, #F0A0B8);"></div>
+        <div class="shade-family-name">Pinks</div>
+        <div class="shade-family-count">2 products</div>
+      </div>
+      <div class="shade-family-card" onclick="navigateTo('plp')">
+        <div class="shade-circle" style="background: linear-gradient(135deg, #7B2D5F, #9B3D7F);"></div>
+        <div class="shade-family-name">Berry & Plum</div>
+        <div class="shade-family-count">1 product</div>
+      </div>
+      <div class="shade-family-card" onclick="navigateTo('plp')">
+        <div class="shade-circle" style="background: linear-gradient(135deg, #8B6E5A, #A0826E);"></div>
+        <div class="shade-family-name">Browns</div>
+        <div class="shade-family-count">1 product</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products (Best Sellers) -->
+  <section class="featured-section container">
+    <div class="section-header">
+      <div class="section-header-left">
+        <div class="section-label">Curated for You</div>
+        <h2 class="section-title">Best Sellers</h2>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="navigateTo('plp')">View all &rarr;</button>
+    </div>
+    <div class="product-grid" id="product-grid-home">
+      <!-- Products injected by JS -->
+    </div>
+  </section>
+
+  <!-- Shop by Occasion -->
+  <section class="occasion-section">
+    <div class="container">
+      <div class="section-label" style="text-align:center;">Shop by Occasion</div>
+      <h2 class="section-title" style="text-align:center;">What's the Vibe?</h2>
+      <p class="section-subtitle" style="text-align:center;">Not sure what you want? Start with where you're going.</p>
+      <div class="occasion-grid">
+        <div class="occasion-card" onclick="navigateTo('plp')">
+          <div class="occasion-icon">&#9749;</div>
+          <h3>Everyday / Work</h3>
+          <p>Polished, comfortable shades that last through meetings and coffee runs.</p>
+        </div>
+        <div class="occasion-card" onclick="navigateTo('plp')">
+          <div class="occasion-icon">&#10024;</div>
+          <h3>Date Night</h3>
+          <p>Bold, statement-making lips that demand attention and photograph beautifully.</p>
+        </div>
+        <div class="occasion-card" onclick="navigateTo('plp')">
+          <div class="occasion-icon">&#128141;</div>
+          <h3>Bridal / Wedding</h3>
+          <p>Long-wear, kiss-proof formulas in universally flattering tones for your big day.</p>
+        </div>
+        <div class="occasion-card" onclick="navigateTo('plp')">
+          <div class="occasion-icon">&#127800;</div>
+          <h3>No-Makeup Makeup</h3>
+          <p>Sheer, your-lips-but-better shades for the effortless look.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shade Match Guarantee -->
+  <section class="guarantee-section container">
+    <div class="guarantee-card">
+      <div>
+        <h2>Our Shade Match Guarantee</h2>
+        <p>We're so confident in our shade intelligence that we guarantee your match. If your lipstick doesn't match your expectations, we'll give you full credit toward your perfect shade — no questions asked within 45 days.</p>
+        <button class="btn" style="background: white; color: var(--color-primary); font-weight: 600;">Learn More</button>
+      </div>
+      <div class="guarantee-steps">
+        <div class="guarantee-step">
+          <div class="step-number">1</div>
+          <div class="step-text">
+            <h4>Use our Shade Finder</h4>
+            <p>Get AI-powered shade recommendations matched to your skin tone and undertone.</p>
+          </div>
+        </div>
+        <div class="guarantee-step">
+          <div class="step-number">2</div>
+          <div class="step-text">
+            <h4>Preview on your skin tone</h4>
+            <p>See every shade on 6 diverse skin tones before you buy.</p>
+          </div>
+        </div>
+        <div class="guarantee-step">
+          <div class="step-number">3</div>
+          <div class="step-text">
+            <h4>Try it risk-free</h4>
+            <p>If it's not right, get store credit for a replacement shade within 45 days.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================
+     PAGE: PRODUCT LISTING (PLP)
+     ============================================ -->
+<main id="page-plp" class="page">
+  <div class="container">
+    <div class="plp-layout">
+
+      <!-- Filters Sidebar -->
+      <aside class="plp-filters" aria-label="Product filters">
+        <div class="filter-group">
+          <div class="filter-group-title">Brand <span>&#9662;</span></div>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> MAC Cosmetics (2)</label>
+            <label class="filter-option"><input type="checkbox"> Fenty Beauty (2)</label>
+            <label class="filter-option"><input type="checkbox"> Charlotte Tilbury (1)</label>
+            <label class="filter-option"><input type="checkbox"> Maybelline (1)</label>
+            <label class="filter-option"><input type="checkbox"> NYX Professional (1)</label>
+            <label class="filter-option"><input type="checkbox"> Rare Beauty (1)</label>
+            <label class="filter-option"><input type="checkbox"> NARS (1)</label>
+            <label class="filter-option"><input type="checkbox"> e.l.f. Cosmetics (1)</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">Shade Family <span>&#9662;</span></div>
+          <div class="filter-color-row">
+            <div class="filter-color" style="background: #C0392B;" title="Reds" tabindex="0" role="checkbox" aria-label="Red shades"></div>
+            <div class="filter-color" style="background: #C8A88E;" title="Nudes" tabindex="0" role="checkbox" aria-label="Nude shades"></div>
+            <div class="filter-color" style="background: #E07B9B;" title="Pinks" tabindex="0" role="checkbox" aria-label="Pink shades"></div>
+            <div class="filter-color" style="background: #7B2D5F;" title="Berry" tabindex="0" role="checkbox" aria-label="Berry shades"></div>
+            <div class="filter-color" style="background: #8B6E5A;" title="Browns" tabindex="0" role="checkbox" aria-label="Brown shades"></div>
+            <div class="filter-color" style="background: #4A1A2E;" title="Bold" tabindex="0" role="checkbox" aria-label="Bold shades"></div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">Finish <span>&#9662;</span></div>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> Matte (4)</label>
+            <label class="filter-option"><input type="checkbox"> Satin (3)</label>
+            <label class="filter-option"><input type="checkbox"> Glossy (2)</label>
+            <label class="filter-option"><input type="checkbox"> Sheer (1)</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">Price <span>&#9662;</span></div>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> Under $10 (2)</label>
+            <label class="filter-option"><input type="checkbox"> $10 - $25 (3)</label>
+            <label class="filter-option"><input type="checkbox"> $25 - $35 (3)</label>
+            <label class="filter-option"><input type="checkbox"> Over $35 (2)</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-group-title">Concern <span>&#9662;</span></div>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"> Long-Wearing (5)</label>
+            <label class="filter-option"><input type="checkbox"> Hydrating (3)</label>
+            <label class="filter-option"><input type="checkbox"> Transfer-Proof (2)</label>
+            <label class="filter-option"><input type="checkbox"> Vegan (4)</label>
+            <label class="filter-option"><input type="checkbox"> Cruelty-Free (6)</label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Product Grid -->
+      <div>
+        <div class="plp-header">
+          <div class="plp-count">Showing <strong>10 products</strong></div>
+          <div class="plp-sort">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select">
+              <option>Best Sellers</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Top Rated</option>
+              <option>Newest</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="product-grid-plp">
+          <!-- Products injected by JS -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- ============================================
+     PAGE: PRODUCT DETAIL (PDP)
+     ============================================ -->
+<main id="page-pdp" class="page">
+  <section class="pdp-section container">
+    <div class="pdp-layout">
+
+      <!-- Gallery -->
+      <div class="pdp-gallery">
+        <div class="pdp-main-image">
+          <div class="pdp-main-swatch" id="pdp-swatch" style="background: linear-gradient(135deg, #B5655C, #A04E45);"></div>
+        </div>
+        <div class="pdp-skin-toggle">
+          <span class="pdp-skin-toggle-label">View on skin tone:</span>
+          <div class="pdp-skin-dots">
+            <div class="pdp-skin-dot" style="background: #F5D5C0;" onclick="selectSkinTone(this)" title="Fair">
+              <span class="pdp-skin-dot-label">Fair</span>
+            </div>
+            <div class="pdp-skin-dot" style="background: #E8C4A8;" onclick="selectSkinTone(this)" title="Light">
+              <span class="pdp-skin-dot-label">Light</span>
+            </div>
+            <div class="pdp-skin-dot active" style="background: #C8A088;" onclick="selectSkinTone(this)" title="Medium">
+              <span class="pdp-skin-dot-label">Medium</span>
+            </div>
+            <div class="pdp-skin-dot" style="background: #A07860;" onclick="selectSkinTone(this)" title="Medium-Deep">
+              <span class="pdp-skin-dot-label">Tan</span>
+            </div>
+            <div class="pdp-skin-dot" style="background: #7A5A48;" onclick="selectSkinTone(this)" title="Deep">
+              <span class="pdp-skin-dot-label">Deep</span>
+            </div>
+            <div class="pdp-skin-dot" style="background: #5A3A28;" onclick="selectSkinTone(this)" title="Dark">
+              <span class="pdp-skin-dot-label">Dark</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="pdp-info">
+        <div class="pdp-breadcrumb">
+          <a href="#" onclick="navigateTo('home')">Home</a>
+          <span class="sep">&#8250;</span>
+          <a href="#" onclick="navigateTo('plp')">Lipstick</a>
+          <span class="sep">&#8250;</span>
+          <a href="#" onclick="navigateTo('plp')">Matte</a>
+          <span class="sep">&#8250;</span>
+          <span>Velvet Teddy</span>
+        </div>
+
+        <div class="pdp-brand">MAC Cosmetics</div>
+        <h1 class="pdp-name">Matte Lipstick</h1>
+        <div class="pdp-rating-row">
+          <div class="pdp-rating">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>4.7</span>
+          </div>
+          <span class="pdp-review-link">2,847 reviews</span>
+          <span style="color: var(--color-text-muted); font-size: 0.875rem;">|</span>
+          <span style="font-size: 0.875rem; color: var(--color-text-secondary);">1.2K bought this month</span>
+        </div>
+        <div class="pdp-price">$23.00</div>
+
+        <!-- Shade Selector -->
+        <div class="pdp-shade-section">
+          <div class="pdp-shade-label">Shade: <span id="pdp-shade-name">Velvet Teddy</span></div>
+          <div class="pdp-shade-grid">
+            <div class="pdp-shade-dot active" style="background: #B5655C;" onclick="selectShade(this, 'Velvet Teddy')" title="Velvet Teddy"></div>
+            <div class="pdp-shade-dot" style="background: #C0392B;" onclick="selectShade(this, 'Ruby Woo')" title="Ruby Woo"></div>
+            <div class="pdp-shade-dot" style="background: #D4785A;" onclick="selectShade(this, 'Mehr')" title="Mehr"></div>
+          </div>
+        </div>
+
+        <!-- Finish -->
+        <div class="pdp-finish-tags">
+          <span class="finish-tag active">Matte</span>
+          <span class="finish-tag">Full Coverage</span>
+          <span class="finish-tag">3.0g / 0.1 oz</span>
+        </div>
+
+        <!-- Shade Match Guarantee -->
+        <div class="pdp-guarantee">
+          <div class="pdp-guarantee-icon">&#128171;</div>
+          <div class="pdp-guarantee-text">
+            <h4>Shade Match Guarantee</h4>
+            <p>Not your shade? Get full store credit within 45 days.</p>
+          </div>
+        </div>
+
+        <!-- Add to Cart -->
+        <div class="pdp-add-row">
+          <button class="pdp-add-btn">Add to Bag — $23.00</button>
+          <button class="pdp-wishlist-btn" aria-label="Add to wishlist">&#9825;</button>
+        </div>
+
+        <!-- Find Similar / Dupes -->
+        <div style="margin-bottom: var(--space-xl);">
+          <button class="btn btn-outline btn-sm" onclick="navigateTo('compare')" style="width: 100%; justify-content: center;">
+            &#128269; Find Similar Shades Across Brands
+          </button>
+        </div>
+
+        <!-- Product Details Accordion -->
+        <div class="pdp-details">
+          <div class="pdp-detail-item open">
+            <div class="pdp-detail-header" onclick="toggleDetail(this)">
+              Description
+              <span class="pdp-detail-arrow">&#9662;</span>
+            </div>
+            <div class="pdp-detail-content">
+              <p>MAC's iconic Matte Lipstick in Velvet Teddy is a deep-tone beige that flatters a wide range of skin tones. The ultra-creamy, rich formula delivers intense colour in a single stroke with a completely matte finish. Comfortable, long-wearing, and highly pigmented.</p>
+            </div>
+          </div>
+          <div class="pdp-detail-item">
+            <div class="pdp-detail-header" onclick="toggleDetail(this)">
+              Ingredients
+              <span class="pdp-detail-arrow">&#9662;</span>
+            </div>
+            <div class="pdp-detail-content">
+              <p>Triethylhexanoin, Octyldodecanol, Polyethylene, Candelilla Cera, Copernicia Cerifera Cera, Ozokerite, Microcrystalline Wax, Synthetic Wax. May Contain: Iron Oxides, Titanium Dioxide, Red 7 Lake.</p>
+            </div>
+          </div>
+          <div class="pdp-detail-item">
+            <div class="pdp-detail-header" onclick="toggleDetail(this)">
+              Shade Intelligence
+              <span class="pdp-detail-arrow">&#9662;</span>
+            </div>
+            <div class="pdp-detail-content">
+              <p><strong>Shade Family:</strong> Nude / Brown<br>
+              <strong>Undertone:</strong> Warm-neutral<br>
+              <strong>Best for:</strong> Light-Medium to Deep skin tones<br>
+              <strong>Occasion:</strong> Everyday, Work, Date Night<br>
+              <strong>Similar shades:</strong> Charlotte Tilbury Pillow Talk, Fenty Beauty Shawty, NYX Abu Dhabi</p>
+            </div>
+          </div>
+          <div class="pdp-detail-item">
+            <div class="pdp-detail-header" onclick="toggleDetail(this)">
+              Shipping & Returns
+              <span class="pdp-detail-arrow">&#9662;</span>
+            </div>
+            <div class="pdp-detail-content">
+              <p><strong>Free shipping</strong> on orders over $35.<br>
+              <strong>Shade Match Guarantee:</strong> Full store credit within 45 days if the shade doesn't match expectations.<br>
+              <strong>Standard returns:</strong> 30-day return window for gently used products.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================================
+     PAGE: SHADE FINDER
+     ============================================ -->
+<main id="page-finder" class="page">
+  <section class="shade-finder-hero">
+    <h1>Find Your <em style="color: var(--color-primary); font-style: italic;">Perfect</em> Shade</h1>
+    <p>Answer 3 quick questions and our shade intelligence engine will recommend your ideal lip colors across all brands.</p>
+  </section>
+
+  <div class="finder-steps">
+    <!-- Progress -->
+    <div class="finder-progress">
+      <div class="finder-progress-step">
+        <div class="finder-progress-dot active" id="fp-1">1</div>
+      </div>
+      <div class="finder-progress-line" id="fl-1"></div>
+      <div class="finder-progress-step">
+        <div class="finder-progress-dot" id="fp-2">2</div>
+      </div>
+      <div class="finder-progress-line" id="fl-2"></div>
+      <div class="finder-progress-step">
+        <div class="finder-progress-dot" id="fp-3">3</div>
+      </div>
+    </div>
+
+    <!-- Step 1: Skin Tone -->
+    <div class="finder-step-content active" id="finder-step-1">
+      <h2>What's your skin tone?</h2>
+      <p>Select the shade closest to your natural skin color.</p>
+      <div class="skin-tone-options">
+        <div class="skin-tone-option" onclick="selectFinderOption(this, 1)">
+          <div class="skin-tone-preview" style="background: #F5D5C0;"></div>
+          <span>Fair</span>
+        </div>
+        <div class="skin-tone-option" onclick="selectFinderOption(this, 1)">
+          <div class="skin-tone-preview" style="background: #E8C4A8;"></div>
+          <span>Light</span>
+        </div>
+        <div class="skin-tone-option" onclick="selectFinderOption(this, 1)">
+          <div class="skin-tone-preview" style="background: #C8A088;"></div>
+          <span>Medium</span>
+        </div>
+        <div class="skin-tone-option" onclick="selectFinderOption(this, 1)">
+          <div class="skin-tone-preview" style="background: #A07860;"></div>
+          <span>Medium-Deep</span>
+        </div>
+        <div class="skin-tone-option" onclick="selectFinderOption(this, 1)">
+          <div class="skin-tone-preview" style="background: #7A5A48;"></div>
+          <span>Deep</span>
+        </div>
+        <div class="skin-tone-option" onclick="selectFinderOption(this, 1)">
+          <div class="skin-tone-preview" style="background: #5A3A28;"></div>
+          <span>Dark</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="nextFinderStep(2)">Continue</button>
+    </div>
+
+    <!-- Step 2: Undertone -->
+    <div class="finder-step-content" id="finder-step-2">
+      <h2>What's your undertone?</h2>
+      <p>Check the veins on your wrist for a clue.</p>
+      <div class="undertone-options">
+        <div class="undertone-option" onclick="selectFinderOption(this, 2)">
+          <h4>Warm</h4>
+          <p>Green/olive veins. Gold jewelry flatters you.</p>
+        </div>
+        <div class="undertone-option" onclick="selectFinderOption(this, 2)">
+          <h4>Cool</h4>
+          <p>Blue/purple veins. Silver jewelry flatters you.</p>
+        </div>
+        <div class="undertone-option" onclick="selectFinderOption(this, 2)">
+          <h4>Neutral</h4>
+          <p>Mix of both. Both metals look great on you.</p>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="nextFinderStep(3)">Continue</button>
+    </div>
+
+    <!-- Step 3: Occasion -->
+    <div class="finder-step-content" id="finder-step-3">
+      <h2>What's the vibe?</h2>
+      <p>Select the occasions you're shopping for (pick all that apply).</p>
+      <div class="occasion-options">
+        <div class="occasion-option" onclick="this.classList.toggle('selected')">
+          <div class="occ-icon">&#9749;</div>
+          <span>Everyday</span>
+        </div>
+        <div class="occasion-option" onclick="this.classList.toggle('selected')">
+          <div class="occ-icon">&#128188;</div>
+          <span>Work</span>
+        </div>
+        <div class="occasion-option" onclick="this.classList.toggle('selected')">
+          <div class="occ-icon">&#10024;</div>
+          <span>Date Night</span>
+        </div>
+        <div class="occasion-option" onclick="this.classList.toggle('selected')">
+          <div class="occ-icon">&#128141;</div>
+          <span>Bridal</span>
+        </div>
+        <div class="occasion-option" onclick="this.classList.toggle('selected')">
+          <div class="occ-icon">&#127881;</div>
+          <span>Party</span>
+        </div>
+        <div class="occasion-option" onclick="this.classList.toggle('selected')">
+          <div class="occ-icon">&#127800;</div>
+          <span>No-Makeup Look</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="showFinderResults()">Show My Matches</button>
+    </div>
+  </div>
+
+  <!-- Finder Results -->
+  <div class="finder-results" id="finder-results" style="display: none;">
+    <div class="finder-results-header">
+      <h2>Your Shade Matches</h2>
+      <p>Based on your skin tone, undertone, and occasion preferences, we recommend these shades.</p>
+    </div>
+    <div class="product-grid" id="product-grid-finder">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</main>
+
+<!-- ============================================
+     PAGE: COMPARE
+     ============================================ -->
+<main id="page-compare" class="page">
+  <div class="container">
+    <div class="compare-page">
+      <h1>Compare Shades Side by Side</h1>
+      <p style="text-align: center; color: var(--color-text-secondary); margin-bottom: var(--space-2xl); max-width: 560px; margin-left: auto; margin-right: auto;">See how similar shades stack up across brands. Same shade family, different formulas, prices, and finishes — all compared on your skin tone.</p>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th></th>
+            <td class="compare-product-header">
+              <div class="compare-product-swatch" style="background: linear-gradient(135deg, #B5655C, #A04E45);"></div>
+              <div class="compare-product-brand">MAC</div>
+              <div class="compare-product-name">Velvet Teddy</div>
+            </td>
+            <td class="compare-product-header">
+              <div class="compare-product-swatch" style="background: linear-gradient(135deg, #C4968A, #B58072);"></div>
+              <div class="compare-product-brand">Charlotte Tilbury</div>
+              <div class="compare-product-name">Pillow Talk</div>
+            </td>
+            <td class="compare-product-header">
+              <div class="compare-product-swatch" style="background: linear-gradient(135deg, #B8857A, #A57068);"></div>
+              <div class="compare-product-brand">NYX Professional</div>
+              <div class="compare-product-name">Abu Dhabi</div>
+            </td>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Price</th>
+            <td>$23.00</td>
+            <td>$35.00</td>
+            <td class="compare-winner">$9.00 &#127942;</td>
+          </tr>
+          <tr>
+            <th>Finish</th>
+            <td>Matte</td>
+            <td>Matte</td>
+            <td>Soft Matte</td>
+          </tr>
+          <tr>
+            <th>Coverage</th>
+            <td class="compare-winner">Full &#127942;</td>
+            <td>Full</td>
+            <td>Medium-Full</td>
+          </tr>
+          <tr>
+            <th>Longevity</th>
+            <td class="compare-winner">6-8 hours &#127942;</td>
+            <td>5-7 hours</td>
+            <td>4-6 hours</td>
+          </tr>
+          <tr>
+            <th>Shade Family</th>
+            <td>Warm Nude</td>
+            <td>Pink-Nude</td>
+            <td>Warm Nude</td>
+          </tr>
+          <tr>
+            <th>Rating</th>
+            <td class="compare-winner">4.7 &#9733; &#127942;</td>
+            <td>4.6 &#9733;</td>
+            <td>4.4 &#9733;</td>
+          </tr>
+          <tr>
+            <th>Vegan</th>
+            <td>No</td>
+            <td>No</td>
+            <td class="compare-winner">Yes &#127942;</td>
+          </tr>
+          <tr>
+            <th>Best For</th>
+            <td>All skin tones</td>
+            <td>Fair to Medium-Deep</td>
+            <td>Light to Medium-Deep</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="text-align: center; margin-top: var(--space-2xl);">
+        <button class="btn btn-primary" onclick="navigateTo('plp')">Shop All Nudes &rarr;</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================
+     COMPARE BAR (fixed bottom)
+     ============================================ -->
+<div class="compare-bar" id="compare-bar">
+  <div class="compare-bar-inner">
+    <div class="compare-bar-items" id="compare-bar-items">
+      <!-- Injected by JS -->
+    </div>
+    <div class="compare-bar-actions">
+      <span id="compare-count" style="font-size: 0.875rem; color: var(--color-text-muted);">0/4 selected</span>
+      <button class="btn btn-primary btn-sm" onclick="navigateTo('compare')">Compare Now</button>
+      <button class="btn btn-ghost btn-sm" onclick="clearCompare()">Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">LUXE<span>LIP</span></div>
+      <p>The only store built entirely around finding your perfect lip color. Every shade, on every skin tone, compared across brands.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#" onclick="navigateTo('plp')">All Lips</a></li>
+        <li><a href="#" onclick="navigateTo('plp')">By Brand</a></li>
+        <li><a href="#" onclick="navigateTo('plp')">By Shade</a></li>
+        <li><a href="#" onclick="navigateTo('plp')">By Occasion</a></li>
+        <li><a href="#" onclick="navigateTo('plp')">Best Sellers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="#" onclick="navigateTo('finder')">Shade Finder</a></li>
+        <li><a href="#" onclick="navigateTo('compare')">Compare Shades</a></li>
+        <li><a href="#">Dupe Finder</a></li>
+        <li><a href="#">Virtual Try-On</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Shade Match Guarantee</a></li>
+        <li><a href="#">Shipping & Returns</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 LUXELIP. All rights reserved. The Lipstick Specialist.
+  </div>
+</footer>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+// ===========================================
+// PRODUCT DATA (10 products)
+// ===========================================
+const products = [
+  {
+    id: 1,
+    brand: "MAC Cosmetics",
+    name: "Matte Lipstick",
+    shade: "Velvet Teddy",
+    price: 23.00,
+    rating: 4.7,
+    reviews: 2847,
+    finish: "Matte",
+    shadeFamily: "Nude",
+    color: "#B5655C",
+    colors: ["#B5655C", "#C0392B", "#D4785A"],
+    badges: ["bestseller"],
+    occasion: ["everyday", "work", "date"],
+    vegan: false,
+    crueltyFree: true
+  },
+  {
+    id: 2,
+    brand: "Charlotte Tilbury",
+    name: "Matte Revolution",
+    shade: "Pillow Talk",
+    price: 35.00,
+    rating: 4.6,
+    reviews: 4213,
+    finish: "Matte",
+    shadeFamily: "Pink",
+    color: "#C4968A",
+    colors: ["#C4968A", "#D4A090", "#B08070"],
+    badges: ["bestseller"],
+    occasion: ["everyday", "bridal", "date"],
+    vegan: false,
+    crueltyFree: false
+  },
+  {
+    id: 3,
+    brand: "Fenty Beauty",
+    name: "Gloss Bomb",
+    shade: "Fenty Glow",
+    price: 22.00,
+    rating: 4.8,
+    reviews: 5102,
+    finish: "Glossy",
+    shadeFamily: "Nude",
+    color: "#D4956A",
+    colors: ["#D4956A", "#E8B090", "#C08050"],
+    badges: ["bestseller", "trending"],
+    occasion: ["everyday", "nomakeup"],
+    vegan: true,
+    crueltyFree: true
+  },
+  {
+    id: 4,
+    brand: "Maybelline",
+    name: "SuperStay Ink Crayon",
+    shade: "Lead the Way",
+    price: 9.49,
+    rating: 4.3,
+    reviews: 1856,
+    finish: "Matte",
+    shadeFamily: "Nude",
+    color: "#C8A88E",
+    colors: ["#C8A88E", "#D4785A", "#A07050"],
+    badges: [],
+    occasion: ["everyday", "work"],
+    vegan: false,
+    crueltyFree: false
+  },
+  {
+    id: 5,
+    brand: "NARS",
+    name: "Audacious Lipstick",
+    shade: "Rita",
+    price: 34.00,
+    rating: 4.5,
+    reviews: 987,
+    finish: "Satin",
+    shadeFamily: "Red",
+    color: "#C0392B",
+    colors: ["#C0392B", "#A02020", "#D04535"],
+    badges: [],
+    occasion: ["date", "party"],
+    vegan: false,
+    crueltyFree: true
+  },
+  {
+    id: 6,
+    brand: "Rare Beauty",
+    name: "Soft Pinch Tinted Lip Oil",
+    shade: "Honesty",
+    price: 20.00,
+    rating: 4.6,
+    reviews: 2134,
+    finish: "Sheer",
+    shadeFamily: "Pink",
+    color: "#E07B9B",
+    colors: ["#E07B9B", "#F0A0B8", "#D06080"],
+    badges: ["new"],
+    occasion: ["everyday", "nomakeup"],
+    vegan: true,
+    crueltyFree: true
+  },
+  {
+    id: 7,
+    brand: "NYX Professional",
+    name: "Soft Matte Lip Cream",
+    shade: "Abu Dhabi",
+    price: 9.00,
+    rating: 4.4,
+    reviews: 3421,
+    finish: "Matte",
+    shadeFamily: "Nude",
+    color: "#B8857A",
+    colors: ["#B8857A", "#C09585", "#A07060"],
+    badges: ["trending"],
+    occasion: ["everyday", "work"],
+    vegan: true,
+    crueltyFree: true
+  },
+  {
+    id: 8,
+    brand: "Fenty Beauty",
+    name: "Stunna Lip Paint",
+    shade: "Uncensored",
+    price: 27.00,
+    rating: 4.5,
+    reviews: 1543,
+    finish: "Matte",
+    shadeFamily: "Red",
+    color: "#B81C1C",
+    colors: ["#B81C1C", "#D02020", "#8B1515"],
+    badges: [],
+    occasion: ["date", "party", "bridal"],
+    vegan: true,
+    crueltyFree: true
+  },
+  {
+    id: 9,
+    brand: "e.l.f. Cosmetics",
+    name: "O FACE Satin Lipstick",
+    shade: "Limitless",
+    price: 8.00,
+    rating: 4.2,
+    reviews: 876,
+    finish: "Satin",
+    shadeFamily: "Berry",
+    color: "#7B2D5F",
+    colors: ["#7B2D5F", "#9B3D7F", "#5A1A45"],
+    badges: ["vegan"],
+    occasion: ["date", "party"],
+    vegan: true,
+    crueltyFree: true
+  },
+  {
+    id: 10,
+    brand: "MAC Cosmetics",
+    name: "Lustreglass Lipstick",
+    shade: "Hug Me",
+    price: 25.00,
+    rating: 4.4,
+    reviews: 1243,
+    finish: "Glossy",
+    shadeFamily: "Brown",
+    color: "#8B6E5A",
+    colors: ["#8B6E5A", "#A08470", "#705545"],
+    badges: ["new"],
+    occasion: ["everyday", "work"],
+    vegan: false,
+    crueltyFree: true
+  }
+];
+
+// ===========================================
+// COMPARE STATE
+// ===========================================
+let compareItems = [];
+
+// ===========================================
+// NAVIGATION
+// ===========================================
+function navigateTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+
+  // Update nav active state
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Render products if needed
+  if (page === 'plp') renderProducts('product-grid-plp', products);
+  if (page === 'home') renderProducts('product-grid-home', products.slice(0, 4));
+}
+
+// ===========================================
+// RENDER PRODUCT CARDS
+// ===========================================
+function renderProducts(containerId, productList) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = productList.map(p => `
+    <div class="product-card" onclick="navigateTo('pdp')">
+      <div class="product-card-image">
+        <div class="swatch-preview" style="background: linear-gradient(135deg, ${p.color}, ${darkenColor(p.color, 20)});"></div>
+        <div class="product-badges">
+          ${p.badges.includes('bestseller') ? '<span class="product-badge badge-bestseller">Best Seller</span>' : ''}
+          ${p.badges.includes('new') ? '<span class="product-badge badge-new">New</span>' : ''}
+          ${p.badges.includes('trending') ? '<span class="product-badge badge-trending">Trending</span>' : ''}
+          ${p.vegan ? '<span class="product-badge badge-vegan">Vegan</span>' : ''}
+        </div>
+        <div class="product-card-actions">
+          <button class="card-action-btn" title="Quick view" onclick="event.stopPropagation()">&#128065;</button>
+          <button class="card-action-btn" title="Add to wishlist" onclick="event.stopPropagation()">&#9825;</button>
+        </div>
+      </div>
+      <div class="skin-tone-bar">
+        <div class="skin-tone-dot active" style="background: #F5D5C0;" title="Fair" onclick="event.stopPropagation()"></div>
+        <div class="skin-tone-dot" style="background: #E8C4A8;" title="Light" onclick="event.stopPropagation()"></div>
+        <div class="skin-tone-dot" style="background: #C8A088;" title="Medium" onclick="event.stopPropagation()"></div>
+        <div class="skin-tone-dot" style="background: #A07860;" title="Tan" onclick="event.stopPropagation()"></div>
+        <div class="skin-tone-dot" style="background: #7A5A48;" title="Deep" onclick="event.stopPropagation()"></div>
+        <div class="skin-tone-dot" style="background: #5A3A28;" title="Dark" onclick="event.stopPropagation()"></div>
+        <span class="skin-tone-label">View on</span>
+      </div>
+      <div class="product-card-body">
+        <div class="product-brand">${p.brand}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-shade-name">${p.shade}</div>
+        <div class="product-meta">
+          <div class="product-price">$${p.price.toFixed(2)}</div>
+          <div class="product-rating">
+            <span class="stars">&#9733;</span>
+            <span>${p.rating}</span>
+            <span class="rating-count">(${p.reviews.toLocaleString()})</span>
+          </div>
+        </div>
+        <div class="product-swatches">
+          ${p.colors.map((c, i) => `<div class="mini-swatch ${i === 0 ? 'active' : ''}" style="background: ${c};" onclick="event.stopPropagation()"></div>`).join('')}
+          <div class="mini-swatch-more">+${Math.floor(Math.random() * 8) + 3}</div>
+        </div>
+        <label class="compare-toggle" onclick="event.stopPropagation()">
+          <input type="checkbox" onchange="toggleCompare(${p.id}, this.checked)">
+          Compare
+        </label>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===========================================
+// COLOR UTILITY
+// ===========================================
+function darkenColor(hex, amount) {
+  hex = hex.replace('#', '');
+  let r = Math.max(0, parseInt(hex.substr(0, 2), 16) - amount);
+  let g = Math.max(0, parseInt(hex.substr(2, 2), 16) - amount);
+  let b = Math.max(0, parseInt(hex.substr(4, 2), 16) - amount);
+  return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+}
+
+// ===========================================
+// PDP INTERACTIONS
+// ===========================================
+function selectSkinTone(dot) {
+  document.querySelectorAll('.pdp-skin-dot').forEach(d => d.classList.remove('active'));
+  dot.classList.add('active');
+}
+
+function selectShade(dot, name) {
+  document.querySelectorAll('.pdp-shade-dot').forEach(d => d.classList.remove('active'));
+  dot.classList.add('active');
+  document.getElementById('pdp-shade-name').textContent = name;
+  document.getElementById('pdp-swatch').style.background = `linear-gradient(135deg, ${dot.style.background}, ${darkenColor(dot.style.background.replace('rgb(','#').replace(')',''), 20)})`;
+}
+
+function toggleDetail(header) {
+  header.parentElement.classList.toggle('open');
+}
+
+// ===========================================
+// SHADE FINDER
+// ===========================================
+function selectFinderOption(el, step) {
+  el.parentElement.querySelectorAll('.skin-tone-option, .undertone-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function nextFinderStep(step) {
+  // Hide current, show next
+  document.querySelectorAll('.finder-step-content').forEach(s => s.classList.remove('active'));
+  document.getElementById('finder-step-' + step).classList.add('active');
+
+  // Update progress
+  for (let i = 1; i < step; i++) {
+    document.getElementById('fp-' + i).classList.remove('active');
+    document.getElementById('fp-' + i).classList.add('completed');
+    document.getElementById('fp-' + i).innerHTML = '&#10003;';
+    document.getElementById('fl-' + i).classList.add('active');
+  }
+  document.getElementById('fp-' + step).classList.add('active');
+}
+
+function showFinderResults() {
+  document.querySelectorAll('.finder-step-content').forEach(s => s.classList.remove('active'));
+  document.getElementById('fp-3').classList.remove('active');
+  document.getElementById('fp-3').classList.add('completed');
+  document.getElementById('fp-3').innerHTML = '&#10003;';
+  document.getElementById('fl-2').classList.add('active');
+
+  document.getElementById('finder-results').style.display = 'block';
+  document.getElementById('finder-results').scrollIntoView({ behavior: 'smooth' });
+
+  // Show recommended products (subset)
+  const recommended = [products[0], products[1], products[5], products[3], products[9], products[6]];
+  renderProducts('product-grid-finder', recommended);
+}
+
+// ===========================================
+// COMPARE FEATURE
+// ===========================================
+function toggleCompare(productId, checked) {
+  if (checked) {
+    if (compareItems.length >= 4) {
+      alert('You can compare up to 4 products.');
+      return;
+    }
+    const product = products.find(p => p.id === productId);
+    compareItems.push(product);
+  } else {
+    compareItems = compareItems.filter(p => p.id !== productId);
+  }
+  updateCompareBar();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById('compare-bar');
+  const itemsContainer = document.getElementById('compare-bar-items');
+  const countEl = document.getElementById('compare-count');
+
+  if (compareItems.length > 0) {
+    bar.classList.add('visible');
+  } else {
+    bar.classList.remove('visible');
+  }
+
+  countEl.textContent = compareItems.length + '/4 selected';
+
+  itemsContainer.innerHTML = compareItems.map(p => `
+    <div class="compare-bar-item">
+      <div class="compare-bar-swatch" style="background: ${p.color};"></div>
+      <span class="compare-bar-name">${p.shade}</span>
+      <span class="compare-bar-remove" onclick="removeCompare(${p.id})">&#10005;</span>
+    </div>
+  `).join('');
+}
+
+function removeCompare(productId) {
+  compareItems = compareItems.filter(p => p.id !== productId);
+  // Uncheck the checkbox
+  document.querySelectorAll('.compare-toggle input').forEach(cb => {
+    // Simple reset
+  });
+  updateCompareBar();
+}
+
+function clearCompare() {
+  compareItems = [];
+  document.querySelectorAll('.compare-toggle input').forEach(cb => cb.checked = false);
+  updateCompareBar();
+}
+
+// ===========================================
+// INIT
+// ===========================================
+renderProducts('product-grid-home', products.slice(0, 4));
+</script>
+
+</body>
+</html>
